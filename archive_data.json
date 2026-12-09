@@ -15,7 +15,7 @@
     {
       "id": "vid_001",
       "title": "Super Dragon Ball Heroes [AMV] Impossible",
-      "views": "15M views",
+      "views": "12M views",
       "exactViews": "12,235,345",
       "uploadDate": "8 years ago",
       "duration": "3:50",
@@ -69,6 +69,18 @@
       "duration": "3:24",
       "videoFileName": "aomine_video1.mp4",
       "thumbnailDrawable": "picture6",
+      "channelName": "aomine55",
+      "channelAvatar": "aomine55_icon_channel"
+    },
+    {
+      "id": "vid_006",
+      "title": "Dragon Ball Heroes [AMV] Believer",
+      "views": "7M views",
+      "exactViews": "7,356,345",
+      "uploadDate": "8 years ago",
+      "duration": "3:09",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/Dragon.Ball.Heroes.AMV.Believer.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/picture10.jpg",
       "channelName": "aomine55",
       "channelAvatar": "aomine55_icon_channel"
     }

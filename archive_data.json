@@ -1,0 +1,76 @@
+{
+  "channels": [
+    {
+      "name": "Yusei",
+      "subscribers": "345K",
+      "avatarDrawable": "icon_yusei_channel"
+    },
+    {
+      "name": "aomine55",
+      "subscribers": "210K",
+      "avatarDrawable": "aomine55_icon_channel"
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid_001",
+      "title": "Super Dragon Ball Heroes [AMV] Impossible",
+      "views": "12M views",
+      "exactViews": "12,235,345",
+      "uploadDate": "8 years ago",
+      "duration": "3:50",
+      "videoFileName": "yusei_video1.mp4",
+      "thumbnailDrawable": "thumbnail_yusei_video1",
+      "channelName": "Yusei",
+      "channelAvatar": "icon_yusei_channel"
+    },
+    {
+      "id": "vid_002",
+      "title": "Super Dragon Ball Heroes [AMV] courtesy call",
+      "views": "8M views",
+      "exactViews": "8,235,345",
+      "uploadDate": "5 years ago",
+      "duration": "3:25",
+      "videoFileName": "yusei_video2.mp4",
+      "thumbnailDrawable": "thumbnail_yusei_video2",
+      "channelName": "Yusei",
+      "channelAvatar": "icon_yusei_channel"
+    },
+    {
+      "id": "vid_003",
+      "title": "Hank vs Garm [AMV] Monster",
+      "views": "25M views",
+      "exactViews": "25,235,345",
+      "uploadDate": "7 years ago",
+      "duration": "3:45",
+      "videoFileName": "yusei_video3.mp4",
+      "thumbnailDrawable": "thumbnail_yusei_video3",
+      "channelName": "Yusei",
+      "channelAvatar": "icon_yusei_channel"
+    },
+    {
+      "id": "vid_004",
+      "title": "Nanatsu no Taizai「AMV」- I'm Alive",
+      "views": "356k views",
+      "exactViews": "356,345",
+      "uploadDate": "4 years ago",
+      "duration": "3:39",
+      "videoFileName": "yusei_video4.mp4",
+      "thumbnailDrawable": "picture1",
+      "channelName": "Yusei",
+      "channelAvatar": "icon_yusei_channel"
+    },
+    {
+      "id": "vid_005",
+      "title": "Super Dragon Ball Heroes [AMV] Stronger",
+      "views": "11M views",
+      "exactViews": "11,356,345",
+      "uploadDate": "6 years ago",
+      "duration": "3:24",
+      "videoFileName": "aomine_video1.mp4",
+      "thumbnailDrawable": "picture6",
+      "channelName": "aomine55",
+      "channelAvatar": "aomine55_icon_channel"
+    }
+  ]
+}

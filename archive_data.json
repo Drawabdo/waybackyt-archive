@@ -3,12 +3,12 @@
     {
       "name": "Yusei",
       "subscribers": "345K",
-      "avatarDrawable": "icon_yusei_channel"
+      "avatarDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_yusei_channel.png"
     },
     {
       "name": "aomine55",
       "subscribers": "210K",
-      "avatarDrawable": "aomine55_icon_channel"
+      "avatarDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/aomine55_icon_channel.png"
     },
     {
       "name": "Top Music AMV",
@@ -24,10 +24,10 @@
       "exactViews": "12,235,345",
       "uploadDate": "8 years ago",
       "duration": "3:50",
-      "videoFileName": "yusei_video1.mp4",
-      "thumbnailDrawable": "thumbnail_yusei_video1",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/yusei_video1.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/thumbnail_yusei_video1.jpg",
       "channelName": "Yusei",
-      "channelAvatar": "icon_yusei_channel"
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_yusei_channel.png"
     },
     {
       "id": "vid_002",
@@ -36,10 +36,10 @@
       "exactViews": "8,235,345",
       "uploadDate": "5 years ago",
       "duration": "3:25",
-      "videoFileName": "yusei_video2.mp4",
-      "thumbnailDrawable": "thumbnail_yusei_video2",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/yusei_video2.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/thumbnail_yusei_video2.jpg",
       "channelName": "Yusei",
-      "channelAvatar": "icon_yusei_channel"
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_yusei_channel.png"
     },
     {
       "id": "vid_003",
@@ -48,10 +48,10 @@
       "exactViews": "25,235,345",
       "uploadDate": "7 years ago",
       "duration": "3:45",
-      "videoFileName": "yusei_video3.mp4",
-      "thumbnailDrawable": "thumbnail_yusei_video3",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/yusei_video3.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/thumbnail_yusei_video3.jpg",
       "channelName": "Yusei",
-      "channelAvatar": "icon_yusei_channel"
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_yusei_channel.png"
     },
     {
       "id": "vid_004",
@@ -60,10 +60,10 @@
       "exactViews": "356,345",
       "uploadDate": "4 years ago",
       "duration": "3:39",
-      "videoFileName": "yusei_video4.mp4",
-      "thumbnailDrawable": "picture1",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/yusei_video4.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/picture1.jpg",
       "channelName": "Yusei",
-      "channelAvatar": "icon_yusei_channel"
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_yusei_channel.png"
     },
     {
       "id": "vid_005",
@@ -72,10 +72,10 @@
       "exactViews": "11,356,345",
       "uploadDate": "6 years ago",
       "duration": "3:24",
-      "videoFileName": "aomine_video1.mp4",
-      "thumbnailDrawable": "picture6",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/aomine_video1.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/picture6.png",
       "channelName": "aomine55",
-      "channelAvatar": "aomine55_icon_channel"
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/aomine55_icon_channel.png"
     },
     {
       "id": "vid_006",
@@ -87,7 +87,7 @@
       "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/Dragon.Ball.Heroes.AMV.Believer.mp4",
       "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/picture10.jpg",
       "channelName": "aomine55",
-      "channelAvatar": "aomine55_icon_channel"
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/aomine55_icon_channel.png"
     },
     {
       "id": "vid_007",

@@ -90,12 +90,12 @@
     {
       "id": "vid_006",
       "title": "Dragon Ball Heroes [AMV] Believer",
-      "views": "7M views",
+      "views": "7.3M views",
       "exactViews": "7,356,345",
       "uploadDate": "2018-12-11",
       "duration": "3:09",
       "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/Dragon.Ball.Heroes.AMV.Believer.mp4",
-      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/picture10.jpg",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/aomine55_picture2.jpg",
       "channelName": "aomine55",
       "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/aomine55_icon_channel.png"
     },
@@ -134,6 +134,18 @@
       "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/picture_drawtoon.jpg",
       "channelName": "Drawtoon",
       "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/drawtoon_icon.png"
+    },
+    {
+      "id": "vid_010",
+      "title": "Dragon Ball Heroes [AMV] Fly Away",
+      "views": "5.3M views",
+      "exactViews": "5,356,345",
+      "uploadDate": "2021-12-11",
+      "duration": "3:04",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/Super.Dragon.Ball.Heroes.AMV.720P_HD.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/picture10.jpg",
+      "channelName": "aomine55",
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/aomine55_icon_channel.png"
     }
   ]
 }

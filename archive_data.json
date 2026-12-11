@@ -19,6 +19,11 @@
       "name": "Luis Nilo AMV's",
       "subscribers": "224K",
       "avatarDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_luis_nilo.png"
+    },
+    {
+      "name": "Drawtoon",
+      "subscribers": "10K",
+      "avatarDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/drawtoon_icon.png"
     }
   ],
   "videos": [
@@ -117,6 +122,18 @@
       "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/image_2.png",
       "channelName": "Luis Nilo AMV's",
       "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_luis_nilo.png"
+    },
+    {
+      "id": "vid_009",
+      "title": "بي باتل بيرست تيربو الحلقة 51 والأخيرة",
+      "views": "1M views",
+      "exactViews": "1,356,345",
+      "uploadDate": "6 years ago",
+      "duration": "3:08",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/51.360P.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/picture_drawtoon.jpg",
+      "channelName": "Drawtoon",
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/drawtoon_icon.png"
     }
   ]
 }

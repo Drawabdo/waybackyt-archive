@@ -158,6 +158,18 @@
       "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/alanWalker_icon.jpg",
       "channelName": "Luis Nilo AMV's",
       "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_luis_nilo.png"
+    },
+    {
+      "id": "vid_012",
+      "title": "بي باتل برست تيربو الحلقة 47",
+      "views": "20K views",
+      "exactViews": "20,580",
+      "uploadDate": "2021-09-15",
+      "duration": "3:41",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/47.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/episolde_47.png",
+      "channelName": "Drawtoon",
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/drawtoon_icon.png"
     }
   ]
 }

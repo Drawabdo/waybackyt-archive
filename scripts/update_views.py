@@ -6,20 +6,33 @@ import urllib.parse
 import urllib.request
 
 JSON_PATH = "archive_data.json"
-YOUTUBE_API_URL = "https://www.googleapis.com/youtube/v3/videos"
+VIDEOS_API_URL = "https://www.googleapis.com/youtube/v3/videos"
+CHANNELS_API_URL = "https://www.googleapis.com/youtube/v3/channels"
 
 
-def format_compact_views(count: int) -> str:
+def format_compact_count(count: int, suffix: str = "") -> str:
     if count >= 1_000_000_000:
         val = count / 1_000_000_000
-        return f"{val:.1f}".rstrip("0").rstrip(".") + "B views"
-    if count >= 1_000_000:
+        formatted = f"{val:.1f}".rstrip("0").rstrip(".") + "B"
+    elif count >= 1_000_000:
         val = count / 1_000_000
-        return f"{val:.1f}".rstrip("0").rstrip(".") + "M views"
-    if count >= 1_000:
+        formatted = f"{val:.1f}".rstrip("0").rstrip(".") + "M"
+    elif count >= 1_000:
         val = count / 1_000
-        return f"{val:.1f}".rstrip("0").rstrip(".") + "K views"
-    return f"{count} views"
+        formatted = f"{val:.1f}".rstrip("0").rstrip(".") + "K"
+    else:
+        formatted = str(count)
+    return f"{formatted}{suffix}"
+
+
+def fetch_json(url: str) -> dict:
+    try:
+        with urllib.request.urlopen(url, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        print(f"YouTube API HTTP {exc.code}: {body}", file=sys.stderr)
+        raise
 
 
 def fetch_video_stats(api_key: str, video_ids: list[str]) -> dict[str, int]:
@@ -31,21 +44,34 @@ def fetch_video_stats(api_key: str, video_ids: list[str]) -> dict[str, int]:
             "id": ",".join(batch),
             "key": api_key,
         })
-        url = f"{YOUTUBE_API_URL}?{params}"
-        try:
-            with urllib.request.urlopen(url, timeout=30) as resp:
-                payload = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            body = exc.read().decode("utf-8", errors="replace")
-            print(f"YouTube API HTTP {exc.code}: {body}", file=sys.stderr)
-            raise
-
+        payload = fetch_json(f"{VIDEOS_API_URL}?{params}")
         for item in payload.get("items", []):
             vid_id = item.get("id")
             view_str = item.get("statistics", {}).get("viewCount")
             if vid_id and view_str is not None:
                 stats_by_id[vid_id] = int(view_str)
     return stats_by_id
+
+
+def fetch_channel_subscribers(api_key: str, channel_ids: list[str]) -> dict[str, int]:
+    subs_by_id: dict[str, int] = {}
+    for i in range(0, len(channel_ids), 50):
+        batch = channel_ids[i : i + 50]
+        params = urllib.parse.urlencode({
+            "part": "statistics",
+            "id": ",".join(batch),
+            "key": api_key,
+        })
+        payload = fetch_json(f"{CHANNELS_API_URL}?{params}")
+        for item in payload.get("items", []):
+            ch_id = item.get("id")
+            stats = item.get("statistics", {})
+            if stats.get("hiddenSubscriberCount"):
+                continue
+            sub_str = stats.get("subscriberCount")
+            if ch_id and sub_str is not None:
+                subs_by_id[ch_id] = int(sub_str)
+    return subs_by_id
 
 
 def main() -> None:
@@ -62,20 +88,25 @@ def main() -> None:
         print("Expected top-level 'videos' list in archive_data.json.", file=sys.stderr)
         sys.exit(1)
 
-    tracked_ids: list[str] = []
+    channels = data.get("channels")
+    if channels is not None and not isinstance(channels, list):
+        print("Expected 'channels' list in archive_data.json when present.", file=sys.stderr)
+        sys.exit(1)
+
+    tracked_video_ids: list[str] = []
     for video in videos:
         if not isinstance(video, dict):
             continue
         yt_id = (video.get("youtubeId") or "").strip()
         is_archived = bool(video.get("isArchived", False))
         if yt_id and not is_archived:
-            tracked_ids.append(yt_id)
+            tracked_video_ids.append(yt_id)
 
-    unique_ids = list(dict.fromkeys(tracked_ids))
-    live_counts = fetch_video_stats(api_key, unique_ids) if unique_ids else {}
+    unique_video_ids = list(dict.fromkeys(tracked_video_ids))
+    live_views = fetch_video_stats(api_key, unique_video_ids) if unique_video_ids else {}
 
-    updated_count = 0
-    archived_count = 0
+    updated_videos = 0
+    archived_videos = 0
     for video in videos:
         if not isinstance(video, dict):
             continue
@@ -84,20 +115,48 @@ def main() -> None:
         if not yt_id or is_archived:
             continue
 
-        if yt_id in live_counts:
-            new_views = live_counts[yt_id]
+        if yt_id in live_views:
+            new_views = live_views[yt_id]
             video["exactViews"] = f"{new_views:,}"
-            video["views"] = format_compact_views(new_views)
-            updated_count += 1
+            video["views"] = format_compact_count(new_views, " views")
+            updated_videos += 1
         else:
             video["isArchived"] = True
-            archived_count += 1
+            archived_videos += 1
+
+    updated_channels = 0
+    if isinstance(channels, list):
+        tracked_channel_ids: list[str] = []
+        for channel in channels:
+            if not isinstance(channel, dict):
+                continue
+            ch_id = (channel.get("channelId") or "").strip()
+            if ch_id:
+                tracked_channel_ids.append(ch_id)
+
+        unique_channel_ids = list(dict.fromkeys(tracked_channel_ids))
+        live_subs = (
+            fetch_channel_subscribers(api_key, unique_channel_ids)
+            if unique_channel_ids
+            else {}
+        )
+
+        for channel in channels:
+            if not isinstance(channel, dict):
+                continue
+            ch_id = (channel.get("channelId") or "").strip()
+            if ch_id and ch_id in live_subs:
+                channel["subscribers"] = format_compact_count(live_subs[ch_id])
+                updated_channels += 1
 
     with open(JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
-    print(f"Updated {updated_count} active video(s), newly archived {archived_count}.")
+    print(
+        f"Updated {updated_videos} active video(s), newly archived {archived_videos}, "
+        f"updated {updated_channels} channel(s)."
+    )
 
 
 if __name__ == "__main__":

@@ -24,6 +24,11 @@
       "name": "Drawtoon",
       "subscribers": "10K",
       "avatarDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/drawtoon_icon.png"
+    },
+    {
+      "name": "LEX",
+      "subscribers": "20.7K",
+      "avatarDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_channel_lex.png"
     }
   ],
   "videos": [
@@ -170,6 +175,20 @@
       "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/episolde_47.png",
       "channelName": "Drawtoon",
       "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/drawtoon_icon.png"
+    },
+    {
+      "id": "vid_013",
+      "youtubeId": "nMBeMxdPem0",
+      "isArchived": false,
+      "title": "Goku Awakens New Super Saiyan BLUE Vs. Frieza - Dragon Ball Super_ Beerus 「AMV」- Burn It Down",
+      "views": "76K views",
+      "exactViews": "76,760",
+      "uploadDate": "2026-12-06",
+      "duration": "2:33",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/Goku.Awakens.New.Super.Saiyan.BLUE.Vs.Frieza.-.Dragon.Ball.Super_.Beerus.AMV.-.Burn.It.Down.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_video_dbz.jpg",
+      "channelName": "LEX",
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/icon_channel_lex.png"
     }
   ]
 }

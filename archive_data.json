@@ -223,7 +223,7 @@
     },
     {
       "id": "vid_015",
-      "youtubeId": "PYHr6Oehc0k&t=2s",
+      "youtubeId": "PYHr6Oehc0k",
       "isArchived": true,
       "title": "Reinhard vs Shadow │The Eminence in Re:Suba │ Episode 1",
       "views": "0 views",
@@ -234,8 +234,6 @@
       "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/rezero_picture.jpg",
       "channelName": "Aristeaeus",
       "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/channel_icon222.png",
-      "exactLikes": "0",
-      "likes": "0"
     }
   ]
 }

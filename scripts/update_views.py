@@ -35,8 +35,8 @@ def fetch_json(url: str) -> dict:
         raise
 
 
-def fetch_video_stats(api_key: str, video_ids: list[str]) -> dict[str, int]:
-    stats_by_id: dict[str, int] = {}
+def fetch_video_stats(api_key: str, video_ids: list[str]) -> dict[str, dict[str, int | None]]:
+    stats_by_id: dict[str, dict[str, int | None]] = {}
     for i in range(0, len(video_ids), 50):
         batch = video_ids[i : i + 50]
         params = urllib.parse.urlencode({
@@ -47,9 +47,14 @@ def fetch_video_stats(api_key: str, video_ids: list[str]) -> dict[str, int]:
         payload = fetch_json(f"{VIDEOS_API_URL}?{params}")
         for item in payload.get("items", []):
             vid_id = item.get("id")
-            view_str = item.get("statistics", {}).get("viewCount")
-            if vid_id and view_str is not None:
-                stats_by_id[vid_id] = int(view_str)
+            stats = item.get("statistics", {})
+            view_str = stats.get("viewCount")
+            like_str = stats.get("likeCount")
+            if vid_id:
+                stats_by_id[vid_id] = {
+                    "views": int(view_str) if view_str is not None else None,
+                    "likes": int(like_str) if like_str is not None else None,
+                }
     return stats_by_id
 
 
@@ -103,22 +108,41 @@ def main() -> None:
             tracked_video_ids.append(yt_id)
 
     unique_video_ids = list(dict.fromkeys(tracked_video_ids))
-    live_views = fetch_video_stats(api_key, unique_video_ids) if unique_video_ids else {}
+    live_stats = fetch_video_stats(api_key, unique_video_ids) if unique_video_ids else {}
 
     updated_videos = 0
     archived_videos = 0
+    likes_updated = 0
     for video in videos:
         if not isinstance(video, dict):
             continue
+
+        # Keep optional historical dislike fields intact without overwriting manual snapshots
+        if "dislikes" in video and "dislikesFormatted" not in video:
+            try:
+                video["dislikesFormatted"] = format_compact_count(int(video["dislikes"]))
+            except (TypeError, ValueError):
+                pass
+
         yt_id = (video.get("youtubeId") or "").strip()
         is_archived = bool(video.get("isArchived", False))
         if not yt_id or is_archived:
             continue
 
-        if yt_id in live_views:
-            new_views = live_views[yt_id]
-            video["exactViews"] = f"{new_views:,}"
-            video["views"] = format_compact_count(new_views, " views")
+        if yt_id in live_stats:
+            stats = live_stats[yt_id]
+            new_views = stats.get("views")
+            new_likes = stats.get("likes")
+
+            if new_views is not None:
+                video["exactViews"] = f"{new_views:,}"
+                video["views"] = format_compact_count(new_views, " views")
+
+            if new_likes is not None:
+                video["exactLikes"] = f"{new_likes:,}"
+                video["likes"] = format_compact_count(new_likes)
+                likes_updated += 1
+
             updated_videos += 1
         else:
             video["isArchived"] = True
@@ -154,8 +178,8 @@ def main() -> None:
         f.write("\n")
 
     print(
-        f"Updated {updated_videos} active video(s), newly archived {archived_videos}, "
-        f"updated {updated_channels} channel(s)."
+        f"Updated {updated_videos} active video(s) (likes updated: {likes_updated}), "
+        f"newly archived {archived_videos}, updated {updated_channels} channel(s)."
     )
 
 

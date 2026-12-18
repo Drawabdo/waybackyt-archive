@@ -36,6 +36,12 @@
       "channelId": "UC-il3SULDhA2ncQO577GTjQ",
       "subscribers": "1.9K",
       "avatarDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/channel_icon4.png"
+    },
+    {
+      "name": "Aristeaeus",
+      "channelId": "UC2LI6NFKhypNk8dEdrEtGTQ",
+      "subscribers": "0",
+      "avatarDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/channel_icon222.png"
     }
   ],
   "videos": [
@@ -214,6 +220,22 @@
       "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/channel_icon4.png",
       "exactLikes": "661",
       "likes": "661"
+    },
+    {
+      "id": "vid_015",
+      "youtubeId": "PYHr6Oehc0k&t=2s",
+      "isArchived": false,
+      "title": "Reinhard vs Shadow │The Eminence in Re:Suba │ Episode 1",
+      "views": "0 views",
+      "exactViews": "0",
+      "uploadDate": "2026-11-27",
+      "duration": "10:00",
+      "videoFileName": "https://github.com/Drawabdo/waybackyt-archive/releases/download/v1-media/Reinhard.vs.Shadow.The.Eminence.in.Re_Suba.Episode.1.1080P_HD.mp4",
+      "thumbnailDrawable": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/rezero_picture.jpg",
+      "channelName": "Aristeaeus",
+      "channelAvatar": "https://raw.githubusercontent.com/Drawabdo/waybackyt-archive/main/channel_icon222.png",
+      "exactLikes": "0",
+      "likes": "0"
     }
   ]
 }
